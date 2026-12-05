@@ -33,6 +33,9 @@ assert "budget hit zero" in LINE and "No more retries" in LINE, "damage + next s
 # no "I burned the month's budget overnight", no "please don't unplug me".
 for banned in ("sorry", "good news", "i burned", "unplug me", "turn me off"):
     assert banned not in LINE.lower(), f"banned phrase present: {banned}"
+# Deadpan stays deadpan: no exclamation marks -- an agent confessing a
+# burned budget does not shout about it, it states it flat.
+assert "!" not in LINE, "deadpan line must not shout"
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
